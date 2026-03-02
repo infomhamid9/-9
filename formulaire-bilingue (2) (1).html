@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" id="html-root">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulaire d'évaluation / استمارة تقييم</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=Tajawal:wght@300;400;700;900&display=swap');
+
+  :root {
+    --navy:    #0A1628;
+    --blue:    #0D3B6E;
+    --mid:     #1A5276;
+    --cyan:    #00B4D8;
+    --light:   #90E0EF;
+    --white:   #FFFFFF;
+    --offw:    #F0F7FB;
+    --gray:    #64748B;
+    --lgray:   #CBD5E1;
+    --green:   #16A34A;
+    --lgreen:  #DCFCE7;
+    --red:     #DC2626;
+    --lred:    #FEE2E2;
+    --orange:  #D97706;
+    --lorange: #FEF3C7;
+    --radius:  14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offw);
+    min-height: 100vh;
+    padding: 0 0 60px;
+    color: var(--navy);
+    transition: direction 0.3s;
+  }
+
+  body.ar {
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* ── LANG SWITCHER ── */
+  .lang-bar {
+    background: var(--navy);
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 20px;
+    gap: 8px;
+    align-items: center;
+  }
+  body.ar .lang-bar { justify-content: flex-start; }
+
+  .lang-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+    margin-right: 6px;
+  }
+  body.ar .lang-label { margin-right: 0; margin-left: 6px; }
+
+  .lang-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.7);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .lang-btn:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: rgba(0,180,216,0.1);
+  }
+  .lang-btn.active {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--navy);
+  }
+  .lang-btn .flag { font-size: 1rem; }
+
+  /* ── HEADER ── */
+  .form-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    padding: 36px 24px 28px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(0,180,216,0.08);
+  }
+  .form-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(0,180,216,0.06);
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--cyan);
+    color: var(--navy);
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 16px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+    font-family: 'Sora', sans-serif;
+  }
+  .form-header h1 {
+    color: var(--white);
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+  }
+  body.ar .form-header h1 { font-family: 'Tajawal', sans-serif; font-weight: 900; }
+  body:not(.ar) .form-header h1 { font-family: 'Sora', sans-serif; }
+
+  .form-header p {
+    color: var(--light);
+    font-size: 0.95rem;
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── META BAR ── */
+  .meta-bar {
+    background: var(--white);
+    border-bottom: 1px solid #E2EDF5;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+    color: var(--gray);
+    font-weight: 600;
+  }
+  .meta-item span.icon { font-size: 1rem; }
+
+  /* ── STUDENT INFO ── */
+  .student-card {
+    max-width: 760px;
+    margin: 28px auto 0;
+    padding: 0 20px;
+  }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    box-shadow: 0 2px 12px rgba(10,22,40,0.07);
+    border: 1px solid #E2EDF5;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--offw);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  body.ar .card-title { font-family: 'Tajawal', sans-serif; font-weight: 900; }
+  body:not(.ar) .card-title { font-family: 'Sora', sans-serif; }
+
+  .fields-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  @media (max-width: 520px) { .fields-row { grid-template-columns: 1fr; } }
+
+  .field-group { display: flex; flex-direction: column; gap: 6px; }
+  .field-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--mid);
+  }
+  .req { color: var(--red); }
+  .field-group input, .field-group select {
+    border: 2px solid #DDE8F0;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: var(--navy);
+    background: var(--offw);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  body.ar .field-group input, body.ar .field-group select {
+    font-family: 'Tajawal', sans-serif;
+    text-align: right;
+  }
+  body:not(.ar) .field-group input, body:not(.ar) .field-group select {
+    font-family: 'DM Sans', sans-serif;
+  }
+  .field-group input:focus, .field-group select:focus {
+    border-color: var(--cyan);
+    background: var(--white);
+  }
+
+  /* ── SECTION SEPARATOR ── */
+  .section-sep {
+    max-width: 760px;
+    margin: 24px auto 0;
+    padding: 0 20px;
+  }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-label .sec-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  body.ar .sec-badge { font-family: 'Tajawal', sans-serif; font-weight: 900; }
+  .section-label .sec-line { flex: 1; height: 1px; background: #DDE8F0; }
+
+  /* ── QUESTION CARD ── */
+  .questions-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .q-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    box-shadow: 0 2px 10px rgba(10,22,40,0.06);
+    border: 1px solid #E2EDF5;
+    border-left: 5px solid var(--cyan);
+    transition: box-shadow 0.2s;
+  }
+  body.ar .q-card { border-left: 1px solid #E2EDF5; border-right: 5px solid var(--cyan); }
+  body.ar .q-card.cat-avantages { border-right-color: var(--green); }
+  body.ar .q-card.cat-inconvenients { border-right-color: var(--orange); }
+  body:not(.ar) .q-card.cat-avantages { border-left-color: var(--green); }
+  body:not(.ar) .q-card.cat-inconvenients { border-left-color: var(--orange); }
+
+  .q-card:hover { box-shadow: 0 4px 20px rgba(10,22,40,0.1); }
+
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.8rem;
+    font-weight: 700;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .q-cat-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  body.ar .q-cat-badge { font-family: 'Tajawal', sans-serif; font-weight: 700; }
+  .cat-internet .q-cat-badge  { background: #E0F7FA; color: #006064; border-color: #B2EBF2; }
+  .cat-avantages .q-cat-badge { background: var(--lgreen); color: #166534; border-color: #BBF7D0; }
+  .cat-inconvenients .q-cat-badge { background: var(--lorange); color: #92400E; border-color: #FDE68A; }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  body.ar .q-text { font-family: 'Tajawal', sans-serif; font-weight: 700; }
+  body:not(.ar) .q-text { font-family: 'Sora', sans-serif; }
+
+  .options-list { display: flex; flex-direction: column; gap: 9px; }
+
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 2px solid #E2EDF5;
+    background: var(--offw);
+    transition: all 0.18s;
+    justify-content: flex-start;
+  }
+  body.ar .opt-label { justify-content: flex-end; flex-direction: row-reverse; }
+  .opt-label:hover { border-color: var(--cyan); background: #EAF7FB; }
+  .opt-label input[type="radio"] { display: none; }
+
+  .opt-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid #CBD5E1;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--gray);
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .opt-label:has(input:checked) { border-color: var(--cyan); background: #E0F7FA; }
+  .opt-label:has(input:checked) .opt-circle { background: var(--cyan); border-color: var(--cyan); color: var(--white); }
+  .opt-text { font-size: 0.97rem; color: var(--navy); flex: 1; }
+  body.ar .opt-text { text-align: right; }
+
+  .opt-label.state-correct { border-color: var(--green) !important; background: var(--lgreen) !important; }
+  .opt-label.state-correct .opt-circle { background: var(--green) !important; border-color: var(--green) !important; color: white !important; }
+  .opt-label.state-wrong { border-color: var(--red) !important; background: var(--lred) !important; }
+  .opt-label.state-wrong .opt-circle { background: var(--red) !important; border-color: var(--red) !important; color: white !important; }
+
+  .q-feedback {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    display: none;
+    border-left: 3px solid transparent;
+  }
+  body.ar .q-feedback { border-left: none; border-right: 3px solid transparent; }
+  .q-feedback.show { display: block; }
+  .q-feedback.fb-correct { background: var(--lgreen); color: #166534; border-color: var(--green); }
+  .q-feedback.fb-wrong   { background: var(--lred);   color: #991B1B; border-color: var(--red); }
+
+  /* ── SUBMIT ── */
+  .submit-wrap {
+    max-width: 760px;
+    margin: 28px auto 0;
+    padding: 0 20px;
+  }
+  .submit-btn {
+    width: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    padding: 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    box-shadow: 0 4px 18px rgba(0,180,216,0.25);
+    letter-spacing: 0.3px;
+  }
+  body.ar .submit-btn { font-family: 'Tajawal', sans-serif; font-weight: 900; font-size: 1.15rem; }
+  body:not(.ar) .submit-btn { font-family: 'Sora', sans-serif; }
+  .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* ── ERROR ── */
+  .error-msg { max-width: 760px; margin: 16px auto 0; padding: 0 20px; display: none; }
+  .error-msg.show { display: block; }
+  .err-box {
+    background: var(--lred); color: var(--red);
+    border-radius: 10px; padding: 12px 18px;
+    font-weight: 600; font-size: 0.95rem;
+    border: 1px solid #FECACA;
+  }
+
+  .q-card.unanswered { animation: shake 0.4s ease; border-color: var(--red) !important; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+  /* ── RESULTS ── */
+  .results-banner { display: none; max-width: 760px; margin: 24px auto 0; padding: 0 20px; }
+  .results-banner.show { display: block; }
+  .result-main {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    border-radius: var(--radius); padding: 28px 24px;
+    text-align: center; color: var(--white);
+    margin-bottom: 16px;
+    box-shadow: 0 8px 30px rgba(10,22,40,0.2);
+  }
+  .result-score-big { font-size: 4rem; font-weight: 800; color: var(--cyan); line-height: 1; font-family: 'Sora', sans-serif; }
+  .result-score-total { font-size: 1.2rem; color: var(--light); margin-bottom: 8px; }
+  .result-grade { font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
+  body.ar .result-grade { font-family: 'Tajawal', sans-serif; font-weight: 900; }
+  body:not(.ar) .result-grade { font-family: 'Sora', sans-serif; }
+  .result-pct {
+    display: inline-block; background: rgba(0,180,216,0.2); color: var(--cyan);
+    font-size: 0.9rem; font-weight: 700; padding: 4px 16px; border-radius: 999px;
+    margin-bottom: 10px; border: 1px solid rgba(0,180,216,0.3);
+  }
+  .result-comment { font-size: 0.97rem; color: var(--light); line-height: 1.6; }
+
+  .cats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 520px) { .cats-grid { grid-template-columns: 1fr; } }
+  .cat-result-card { background: var(--white); border-radius: 12px; padding: 16px; text-align: center; box-shadow: 0 2px 8px rgba(10,22,40,0.06); border: 1px solid #E2EDF5; }
+  .cat-result-card .cr-icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .cat-result-card .cr-score { font-size: 1.5rem; font-weight: 800; line-height: 1; font-family: 'Sora', sans-serif; }
+  .cat-result-card .cr-label { font-size: 0.8rem; color: var(--gray); margin-top: 4px; line-height: 1.4; }
+  .cat-result-card.cr-internet { border-top: 3px solid var(--cyan); }
+  .cat-result-card.cr-internet .cr-score { color: #006064; }
+  .cat-result-card.cr-avantages { border-top: 3px solid var(--green); }
+  .cat-result-card.cr-avantages .cr-score { color: var(--green); }
+  .cat-result-card.cr-inconvenients { border-top: 3px solid var(--orange); }
+  .cat-result-card.cr-inconvenients .cr-score { color: var(--orange); }
+  .cr-bar { background: #E2EDF5; border-radius: 999px; height: 5px; margin-top: 8px; overflow: hidden; }
+  .cr-bar-fill { height: 5px; border-radius: 999px; transition: width 0.8s ease; }
+
+  .retry-btn {
+    width: 100%; background: var(--offw); color: var(--blue);
+    border: 2px solid #DDE8F0; border-radius: var(--radius);
+    padding: 14px; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.2s; margin-bottom: 10px;
+  }
+  body.ar .retry-btn { font-family: 'Tajawal', sans-serif; font-weight: 900; }
+  body:not(.ar) .retry-btn { font-family: 'Sora', sans-serif; }
+  .retry-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  .print-btn {
+    background: transparent; border: 2px solid #DDE8F0;
+    color: var(--gray); border-radius: 10px;
+    padding: 10px 20px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; width: 100%;
+  }
+  body.ar .print-btn { font-family: 'Tajawal', sans-serif; font-weight: 700; }
+  body:not(.ar) .print-btn { font-family: 'Sora', sans-serif; }
+  .print-btn:hover { border-color: var(--cyan); color: var(--blue); }
+
+  @media print {
+    body { background: white; }
+    .lang-bar, .submit-btn, .retry-btn, .print-btn, .results-banner { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANGUAGE SWITCHER -->
+<div class="lang-bar">
+  <span class="lang-label" id="lang-label">Langue / اللغة :</span>
+  <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">
+    <span class="flag">🇫🇷</span> Français
+  </button>
+  <button class="lang-btn" id="btn-ar" onclick="setLang('ar')">
+    <span class="flag">🇲🇦</span> العربية
+  </button>
+</div>
+
+<!-- HEADER -->
+<div class="form-header">
+  <div class="header-badge">Safer Internet Day 2026</div>
+  <h1 id="header-title">🌐 Formulaire d'évaluation<br>Internet Sécurisé & Intelligence Artificielle</h1>
+  <p id="header-sub">Tronc Commun — 9ème Campagne Nationale</p>
+</div>
+
+<!-- META -->
+<div class="meta-bar">
+  <div class="meta-item"><span class="icon">📋</span> <span id="meta-q">17 questions</span></div>
+  <div class="meta-item"><span class="icon">⏱️</span> <span id="meta-t">Durée : 20 minutes</span></div>
+  <div class="meta-item"><span class="icon">📊</span> <span id="meta-a">3 axes thématiques</span></div>
+</div>
+
+<!-- TEACHER INFO -->
+<div class="student-card">
+  <div class="card" style="border-left: 4px solid var(--cyan); background: linear-gradient(to right, #f0fbff, var(--white));">
+    <div class="fields-row" style="grid-template-columns: 1fr 1fr;">
+      <div class="field-group">
+        <label for="f-teacher" id="lbl-teacher">👩‍🏫 Professeur d'informatique</label>
+        <input type="text" id="f-teacher" value="Fatima Ait Hammane" readonly style="opacity:0.85;cursor:default;font-weight:600;color:var(--blue);">
+      </div>
+      <div class="field-group">
+        <label for="f-school" id="lbl-school">🏫 Établissement</label>
+        <input type="text" id="f-school" value="Lycée Mhamid 9" placeholder="Nom de l'établissement" readonly style="opacity:0.85;cursor:default;font-weight:600;color:var(--blue);">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT INFO -->
+<div class="student-card">
+  <div class="card">
+    <div class="card-title" id="card-student-title">👤 Informations de l'élève</div>
+    <div class="fields-row">
+      <div class="field-group">
+        <label for="f-name" id="lbl-name">Nom complet <span class="req">*</span></label>
+        <input type="text" id="f-name" placeholder="Entrez votre nom complet">
+      </div>
+      <div class="field-group">
+        <label for="f-class" id="lbl-class">Classe <span class="req">*</span></label>
+        <input type="text" id="f-class" placeholder="Ex : Tronc Commun Scientifique A">
+      </div>
+      <div class="field-group">
+        <label for="f-date" id="lbl-date">Date</label>
+        <input type="date" id="f-date">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUESTIONS -->
+<div id="questions-container"></div>
+
+<!-- ERROR -->
+<div class="error-msg" id="error-msg">
+  <div class="err-box" id="error-text">⚠️ Veuillez répondre à toutes les questions avant de soumettre.</div>
+</div>
+
+<!-- SUBMIT -->
+<div class="submit-wrap">
+  <button class="submit-btn" id="submit-btn" onclick="submitForm()">✅ Soumettre le formulaire</button>
+</div>
+
+<!-- RESULTS -->
+<div class="results-banner" id="results-banner">
+  <div class="result-main">
+    <div class="result-score-big" id="res-score"></div>
+    <div class="result-score-total" id="res-total"></div>
+    <div class="result-pct" id="res-pct"></div>
+    <div class="result-grade" id="res-grade"></div>
+    <div class="result-comment" id="res-comment"></div>
+  </div>
+  <div class="cats-grid" id="cats-grid"></div>
+  <button class="retry-btn" id="retry-btn" onclick="resetForm()">🔁 Recommencer</button>
+  <button class="print-btn" id="print-btn" onclick="window.print()">🖨️ Imprimer le formulaire</button>
+</div>
+
+<script>
+
+/* ═══════════════════════════════════════
+   TRANSLATIONS
+═══════════════════════════════════════ */
+const T = {
+  fr: {
+    dir: 'ltr',
+    lang: 'fr',
+    headerTitle: '🌐 Formulaire d\'évaluation<br>Internet Sécurisé & Intelligence Artificielle',
+    headerSub: 'Tronc Commun — 9ème Campagne Nationale',
+    metaQ: '17 questions',
+    metaT: 'Durée : 20 minutes',
+    metaA: '3 axes thématiques',
+    studentTitle: '👤 Informations de l\'élève',
+    lblName: 'Nom complet <span class="req">*</span>',
+    lblClass: 'Classe <span class="req">*</span>',
+    lblDate: 'Date',
+    lblSchool: 'Établissement',
+    lblTeacher: 'Professeur d\'informatique',
+    phName: 'Entrez votre nom complet',
+    phClass: 'Ex : Tronc Commun Scientifique A',
+    phSchool: 'Nom de l\'établissement',
+    schoolVal: 'Lycée Mhamid 9',
+    teacherVal: 'Fatima Ait Hammane',
+    submitBtn: '✅ Soumettre le formulaire',
+    errorTxt: '⚠️ Veuillez répondre à toutes les questions avant de soumettre.',
+    retryBtn: '🔁 Recommencer',
+    printBtn: '🖨️ Imprimer le formulaire',
+    resTotal: (n) => `sur ${n} questions`,
+    catMeta: {
+      internet:      { label: 'Internet Sécurisé & Fake News', icon: '🌐', badgeText: '🌐 Internet Sécurisé' },
+      avantages:     { label: 'Avantages de l\'IA',            icon: '✅', badgeText: '✅ Avantages de l\'IA' },
+      inconvenients: { label: 'Inconvénients de l\'IA',        icon: '⚠️', badgeText: '⚠️ Inconvénients de l\'IA' }
+    },
+    letters: ['A','B','C','D'],
+    correct: '✅ <strong>Bonne réponse !</strong> ',
+    wrong:   '❌ <strong>Mauvaise réponse.</strong> ',
+    grades: [
+      { min: 90, grade: 'Excellent 🌟',   comment: 'Performance remarquable ! Vous avez une conscience numérique exemplaire et une compréhension approfondie du sujet.' },
+      { min: 70, grade: 'Très bien 👍',   comment: 'Bon résultat ! Vous avez une bonne maîtrise du sujet. Revoyez les questions auxquelles vous avez mal répondu.' },
+      { min: 50, grade: 'Assez bien 📚',  comment: 'Résultat acceptable. Revoyez le cours pour améliorer votre niveau et réessayez.' },
+      { min: 0,  grade: 'À améliorer 💡', comment: 'Pas de souci ! Revoyez bien les leçons puis réessayez. Apprendre de ses erreurs est la meilleure façon de progresser.' }
+    ]
+  },
+  ar: {
+    dir: 'rtl',
+    lang: 'ar',
+    headerTitle: '🌐 استمارة تقييم<br>الإنترنت الآمن والذكاء الاصطناعي',
+    headerSub: 'الجذع المشترك — الحملة الوطنية التاسعة',
+    metaQ: '17 سؤالاً',
+    metaT: 'مدة التقييم: 20 دقيقة',
+    metaA: '3 محاور',
+    studentTitle: '👤 معلومات التلميذ/ة',
+    lblName: 'الاسم الكامل <span class="req">*</span>',
+    lblClass: 'القسم <span class="req">*</span>',
+    lblDate: 'التاريخ',
+    lblSchool: 'المؤسسة',
+    lblTeacher: 'أستاذ(ة) الإعلاميات',
+    phName: 'أدخل اسمك الكامل',
+    phClass: 'مثال: جذع مشترك علمي أ',
+    phSchool: 'اسم المؤسسة التعليمية',
+    schoolVal: 'ثانوية المحاميد9 التأهيلية',
+    teacherVal: 'فاطمة ايت همان',
+    submitBtn: '✅ تسليم الاستمارة',
+    errorTxt: '⚠️ يرجى الإجابة على جميع الأسئلة قبل التسليم.',
+    retryBtn: '🔁 إعادة المحاولة',
+    printBtn: '🖨️ طباعة الاستمارة',
+    resTotal: (n) => `من ${n} سؤالاً`,
+    catMeta: {
+      internet:      { label: 'الإنترنت الآمن والأخبار الزائفة', icon: '🌐', badgeText: '🌐 الإنترنت الآمن' },
+      avantages:     { label: 'مزايا الذكاء الاصطناعي',           icon: '✅', badgeText: '✅ مزايا الذكاء الاصطناعي' },
+      inconvenients: { label: 'عيوب الذكاء الاصطناعي',            icon: '⚠️', badgeText: '⚠️ عيوب الذكاء الاصطناعي' }
+    },
+    letters: ['أ','ب','ج','د'],
+    correct: '✅ <strong>إجابة صحيحة!</strong> ',
+    wrong:   '❌ <strong>إجابة خاطئة.</strong> ',
+    grades: [
+      { min: 90, grade: 'ممتاز 🌟',          comment: 'أداء رائع جداً! أنت تمتلك وعياً رقمياً متميزاً وفهماً عميقاً للموضوع.' },
+      { min: 70, grade: 'جيد جداً 👍',        comment: 'نتيجة جيدة! لديك فهم جيد للموضوع، راجع الأسئلة التي أخطأت فيها.' },
+      { min: 50, grade: 'مقبول 📚',           comment: 'نتيجة مقبولة. راجع الدرس لتحسين مستواك وأعد المحاولة.' },
+      { min: 0,  grade: 'يحتاج مراجعة 💡',   comment: 'لا بأس! راجع الدروس جيداً ثم أعد المحاولة. التعلم من الأخطاء هو أفضل طريقة للتحسن.' }
+    ]
+  }
+};
+
+/* ═══════════════════════════════════════
+   QUESTIONS  (fr + ar per question)
+═══════════════════════════════════════ */
+const questions = [
+  {
+    fr: { q: "À quelle date est célébrée la Journée mondiale pour un Internet plus sûr (Safer Internet Day) en 2026 ?", options: ["5 janvier 2026","10 février 2026","20 mars 2026","14 février 2026"], explain: "La Journée mondiale pour un Internet plus sûr est célébrée le mardi 10 février 2026, en même temps que la 9ème campagne nationale au Maroc." },
+    ar: { q: "في أي تاريخ يُحتفل باليوم العالمي للإنترنت الآمن (Safer Internet Day) سنة 2026؟", options: ["5 يناير 2026","10 فبراير 2026","20 مارس 2026","14 فبراير 2026"], explain: "يُحتفل باليوم العالمي للإنترنت الآمن يوم الثلاثاء 10 فبراير 2026، تزامناً مع الحملة الوطنية التاسعة بالمغرب." },
+    correct: 1, category: "internet"
+  },
+  {
+    fr: { q: "Qu'est-ce qu'une « fake news » (fausse information) ?", options: ["Une information vérifiée et publiée par des journalistes professionnels","Une information scientifique diffusée dans des revues spécialisées","Une information délibérément fausse ou trompeuse diffusée pour induire en erreur","Une information ancienne qui n'est plus d'actualité"], explain: "Les fausses informations (fake news) sont des contenus délibérément incorrects ou trompeurs conçus pour manipuler l'opinion publique, souvent diffusés sur les réseaux sociaux." },
+    ar: { q: "ما هي الأخبار الزائفة (Fake News)؟", options: ["معلومة موثقة نشرها صحفيون مختصون","معلومة علمية نُشرت في مجلات متخصصة","معلومة مضللة ومتعمدة تُنشر لخداع الرأي العام","معلومة قديمة لم تعد راهنة"], explain: "الأخبار الزائفة هي محتويات خاطئة أو مضللة عمداً، تُصمم للتأثير على الرأي العام، وغالباً ما تنتشر عبر شبكات التواصل الاجتماعي." },
+    correct: 2, category: "internet"
+  },
+  {
+    fr: { q: "Quelle est la meilleure façon de vérifier une information trouvée sur Internet ?", options: ["La partager immédiatement si elle semble intéressante","La croire si elle a beaucoup de « J'aime »","Croiser plusieurs sources fiables et vérifier l'auteur et la date","La considérer vraie si elle provient d'un ami"], explain: "La vérification des informations (fact-checking) nécessite de consulter plusieurs sources fiables, de vérifier l'identité de l'auteur, la date de publication et de consulter des sites spécialisés dans la vérification des faits." },
+    ar: { q: "ما هي أفضل طريقة للتحقق من معلومة وجدتها على الإنترنت؟", options: ["مشاركتها فوراً إن بدت مثيرة للاهتمام","تصديقها إن حصلت على كثير من الإعجابات","مقارنة عدة مصادر موثوقة والتحقق من الكاتب والتاريخ","اعتبارها صحيحة لأنها جاءت من صديق"], explain: "التحقق من المعلومات يستلزم مراجعة عدة مصادر موثوقة، والتثبت من هوية الكاتب وتاريخ النشر، والاستعانة بمواقع متخصصة في فحص الأخبار." },
+    correct: 2, category: "internet"
+  },
+  {
+    fr: { q: "Qu'est-ce que le « phishing » (hameçonnage) ?", options: ["Une technique pour améliorer la vitesse d'Internet","Une méthode de partage sécurisé de fichiers en ligne","Une tentative frauduleuse de voler des informations personnelles via de faux e-mails ou sites","Un logiciel pour protéger la vie privée en ligne"], explain: "Le phishing est une technique de cybercriminalité où des malfaiteurs se font passer pour des entités de confiance pour voler des données personnelles comme les mots de passe et numéros de carte bancaire." },
+    ar: { q: "ما هو التصيد الاحتيالي (Phishing)؟", options: ["تقنية لتحسين سرعة الإنترنت","طريقة آمنة لمشاركة الملفات عبر الإنترنت","محاولة احتيالية لسرقة المعلومات الشخصية عبر رسائل أو مواقع مزيفة","برنامج لحماية الخصوصية على الإنترنت"], explain: "التصيد الاحتيالي أسلوب من أساليب الجرائم الإلكترونية يتظاهر فيه المحتالون بأنهم جهات موثوقة لسرقة البيانات الشخصية ككلمات المرور وأرقام البطاقات البنكية." },
+    correct: 2, category: "internet"
+  },
+  {
+    fr: { q: "Pourquoi est-il important d'utiliser des mots de passe forts et différents pour chaque compte ?", options: ["Pour rendre la connexion plus rapide","Pour éviter de les oublier facilement","Pour protéger ses comptes contre le piratage et limiter les dégâts en cas de vol","Ce n'est pas nécessaire si on utilise un ordinateur récent"], explain: "Un mot de passe fort et unique pour chaque compte protège contre les attaques par force brute. Si un seul compte est piraté, les autres restent sécurisés." },
+    ar: { q: "لماذا يُعدّ استخدام كلمات مرور قوية ومختلفة لكل حساب أمراً مهماً؟", options: ["لتسريع الاتصال بالإنترنت","لتجنب نسيانها بسهولة","لحماية الحسابات من الاختراق والحد من الأضرار عند السرقة","لا داعي لذلك عند استخدام جهاز حديث"], explain: "كلمة المرور القوية والفريدة لكل حساب تحمي من هجمات القوة العمياء. وإذا تعرّض حساب واحد للاختراق، تظل الحسابات الأخرى محمية." },
+    correct: 2, category: "internet"
+  },
+  {
+    fr: { q: "Quel comportement est à adopter face au cyberharcèlement ?", options: ["Répondre agressivement pour se défendre","Ignorer et garder le secret pour ne pas déranger","Signaler les abus à la plateforme et en parler à un adulte de confiance","Quitter définitivement toutes les plateformes numériques"], explain: "Face au cyberharcèlement, il faut signaler les contenus abusifs à la plateforme, conserver les preuves et en parler à un adulte de confiance ou aux autorités compétentes." },
+    ar: { q: "ما هو الموقف الصحيح في مواجهة التنمر الإلكتروني؟", options: ["الرد بعدوانية للدفاع عن النفس","التجاهل وكتمان الأمر حتى لا نزعج أحداً","الإبلاغ عن المحتوى المسيء للمنصة والتحدث مع شخص بالغ موثوق","مغادرة جميع المنصات الرقمية نهائياً"], explain: "في مواجهة التنمر الإلكتروني، يجب الإبلاغ عن المحتوى المسيء للمنصة، والاحتفاظ بالأدلة (لقطات الشاشة)، والتحدث مع شخص بالغ موثوق أو الجهات المختصة." },
+    correct: 2, category: "internet"
+  },
+  {
+    fr: { q: "Qu'est-ce que le droit à l'image sur Internet ?", options: ["Le droit de copier toutes les images trouvées sur le web","Le droit à ne pas voir sa photo publiée sans son consentement","L'obligation de publier sa vraie photo sur les réseaux sociaux","Le droit d'utiliser librement les photos des célébrités"], explain: "Le droit à l'image est un droit fondamental qui protège toute personne contre la diffusion de son image sans son consentement explicite." },
+    ar: { q: "ما هو حق الصورة على الإنترنت؟", options: ["حق نسخ جميع الصور الموجودة على الويب","الحق في عدم نشر صورتك دون إذنك","إلزامية نشر صورتك الحقيقية على الشبكات الاجتماعية","حق استخدام صور المشاهير بحرية"], explain: "حق الصورة حق أساسي يحمي كل شخص من نشر صورته دون موافقته الصريحة. انتهاك هذا الحق قد يترتب عليه عواقب قانونية." },
+    correct: 1, category: "internet"
+  },
+  {
+    fr: { q: "Quelle précaution doit-on prendre avant de partager des informations personnelles en ligne ?", options: ["Vérifier uniquement que la connexion est rapide","S'assurer que le site est sécurisé (https) et que la demande est légitime","Partager si le site a un beau design","Partager librement car Internet est un espace public"], explain: "Avant tout partage d'informations personnelles, vérifiez que l'URL commence par « https:// », que le site est légitime et lisez sa politique de confidentialité." },
+    ar: { q: "ما الاحتياط الواجب اتخاذه قبل مشاركة المعلومات الشخصية عبر الإنترنت؟", options: ["التحقق فقط من سرعة الاتصال","التأكد من أن الموقع آمن (https) وأن الطلب مشروع","المشاركة إذا كان الموقع يتميز بتصميم جميل","المشاركة بحرية لأن الإنترنت فضاء عام"], explain: "قبل مشاركة أي معلومات شخصية، تأكد من أن الرابط يبدأ بـ«https://»، وأن الموقع موثوق، واطلع على سياسة الخصوصية الخاصة به." },
+    correct: 1, category: "internet"
+  },
+  {
+    fr: { q: "Comment l'intelligence artificielle peut-elle améliorer les soins médicaux ?", options: ["En remplaçant entièrement les médecins dans les hôpitaux","En analysant les images médicales pour détecter des maladies comme le cancer plus tôt","En supprimant la nécessité des examens médicaux","En empêchant les médecins de prendre des décisions"], explain: "L'IA est utilisée en médecine pour analyser des images médicales et détecter précocement des maladies comme le cancer, ce qui améliore la précision du diagnostic et sauve des vies." },
+    ar: { q: "كيف يمكن للذكاء الاصطناعي أن يُحسّن الرعاية الطبية؟", options: ["باستبدال الأطباء كلياً في المستشفيات","بتحليل الصور الطبية للكشف المبكر عن أمراض كالسرطان","بإلغاء الحاجة إلى الفحوصات الطبية","بمنع الأطباء من اتخاذ القرارات"], explain: "يُستخدم الذكاء الاصطناعي في الطب لتحليل الصور الطبية واكتشاف الأمراض مبكراً كالسرطان، مما يزيد من دقة التشخيص ويُنقذ أرواحاً." },
+    correct: 1, category: "avantages"
+  },
+  {
+    fr: { q: "Quel est le principal risque de l'intelligence artificielle sur le marché du travail ?", options: ["Elle crée des emplois dans tous les secteurs sans exception","Elle oblige les employés à travailler plus longtemps","Elle peut remplacer certains emplois répétitifs et provoquer du chômage","Elle n'a aucun impact sur le marché du travail"], explain: "L'un des inconvénients majeurs de l'IA est qu'elle peut automatiser de nombreuses tâches répétitives, menaçant ainsi certains emplois traditionnels et augmentant le risque de chômage." },
+    ar: { q: "ما هو الخطر الرئيسي للذكاء الاصطناعي على سوق العمل؟", options: ["يخلق وظائف جديدة في جميع القطاعات دون استثناء","يجعل الموظفين يعملون ساعات أطول","قد يُحل محل بعض الوظائف التقليدية المتكررة ويتسبب في البطالة","لا تأثير له على سوق العمل إطلاقاً"], explain: "أحد أبرز عيوب الذكاء الاصطناعي هو أنه قد يُتيح الأتمتة الكاملة لكثير من المهام المتكررة، مما يُهدد بعض الوظائف التقليدية ويزيد من البطالة." },
+    correct: 2, category: "inconvenients"
+  },
+  {
+    fr: { q: "Comment l'intelligence artificielle contribue-t-elle positivement à l'éducation ?", options: ["En supprimant définitivement le rôle des enseignants","En proposant des expériences d'apprentissage personnalisées adaptées au niveau de chaque élève","En réduisant les heures d'étude à une heure par jour","En passant les examens à la place des élèves"], explain: "L'IA permet de proposer du contenu pédagogique personnalisé qui s'adapte au rythme et aux besoins de chaque élève, rendant ainsi l'apprentissage plus efficace." },
+    ar: { q: "كيف يساهم الذكاء الاصطناعي في مجال التعليم بشكل إيجابي؟", options: ["إلغاء دور المعلم نهائياً","تقديم تجارب تعليمية شخصية تتكيف مع مستوى كل متعلم","تقليص ساعات الدراسة إلى ساعة واحدة يومياً","إجراء الامتحانات بدلاً من الطلاب"], explain: "يُتيح الذكاء الاصطناعي تقديم محتوى تعليمي مخصص يتكيف مع وتيرة كل طالب واحتياجاته، مما يجعل التعلم أكثر فعالية." },
+    correct: 1, category: "avantages"
+  },
+  {
+    fr: { q: "Quelle est l'une des préoccupations éthiques liées à l'utilisation de l'intelligence artificielle ?", options: ["Qu'elle fonctionne plus lentement que l'humain","Qu'elle n'existe pas réellement","La difficulté de déterminer la responsabilité lors de décisions erronées causant des préjudices","Qu'elle consomme trop de papier"], explain: "L'un des principaux défis éthiques de l'IA est la question de la responsabilité : qui est responsable quand un système d'IA prend une mauvaise décision qui nuit à une personne ?" },
+    ar: { q: "ما هو أحد المخاوف الأخلاقية المرتبطة باستخدام الذكاء الاصطناعي؟", options: ["أنه يعمل بشكل أبطأ من الإنسان","أنه غير موجود في الواقع","صعوبة تحديد المسؤولية عند اتخاذ قرارات خاطئة تضر بالأشخاص","أنه يستهلك كميات كبيرة من الورق"], explain: "من أبرز التحديات الأخلاقية للذكاء الاصطناعي: من يتحمل المسؤولية عندما يتخذ نظام ذكاء اصطناعي قراراً خاطئاً يضر بإنسان؟ هذا سؤال قانوني وأخلاقي لم يُحسم بعد." },
+    correct: 2, category: "inconvenients"
+  },
+  {
+    fr: { q: "Lequel de ces exemples représente une utilisation positive de l'IA pour la protection de l'environnement ?", options: ["Augmenter la consommation d'électricité","Prévoir les catastrophes naturelles et optimiser la gestion de la consommation d'énergie","Polluer les rivières et les océans","Brûler davantage de combustibles fossiles"], explain: "L'IA aide à analyser les données climatiques et à prévoir les inondations et tremblements de terre. Elle améliore également l'efficacité énergétique dans les bâtiments et les usines." },
+    ar: { q: "أيٌّ من هذه الأمثلة يُمثّل استخداماً إيجابياً للذكاء الاصطناعي في حماية البيئة؟", options: ["زيادة استهلاك الطاقة الكهربائية","التنبؤ بالكوارث الطبيعية وتحسين إدارة استهلاك الطاقة","تلويث الأنهار والمحيطات","حرق الوقود الأحفوري بكميات أكبر"], explain: "يساعد الذكاء الاصطناعي في تحليل البيانات المناخية والتنبؤ بالفيضانات والزلازل، كما يُحسّن كفاءة استهلاك الطاقة في المباني والمصانع." },
+    correct: 1, category: "avantages"
+  },
+  {
+    fr: { q: "Quel est le risque d'une dépendance excessive à l'intelligence artificielle pour l'être humain ?", options: ["Elle rend l'être humain plus actif et créatif","Elle renforce toujours les capacités intellectuelles","Elle peut affaiblir les compétences de pensée critique et l'autonomie personnelle","Il n'existe aucun risque lié à la dépendance à l'IA"], explain: "Une dépendance excessive à l'IA peut réduire la capacité de l'être humain à penser de manière autonome et à résoudre des problèmes, car l'esprit a besoin d'être exercé et stimulé." },
+    ar: { q: "ما هو خطر الاعتماد المفرط على الذكاء الاصطناعي بالنسبة للإنسان؟", options: ["يجعل الإنسان أكثر نشاطاً وإبداعاً","يُعزز القدرات الذهنية للإنسان دائماً","قد يُضعف مهارات التفكير النقدي والاعتماد على النفس","لا توجد أي مخاطر من الاعتماد على الذكاء الاصطناعي"], explain: "الاعتماد المفرط على الذكاء الاصطناعي قد يُضعف قدرة الإنسان على التفكير المستقل وحل المشكلات، لأن العقل يحتاج إلى التمرين والتحدي ليبقى فعّالاً." },
+    correct: 2, category: "inconvenients"
+  },
+  {
+    fr: { q: "Qu'est-ce qu'un assistant vocal basé sur l'IA (comme Siri ou Alexa) ?", options: ["Un simple programme qui lit des fichiers audio","Un système d'IA capable de comprendre le langage naturel et d'effectuer des tâches à la demande","Un dispositif pour enregistrer des voix humaines","Un logiciel uniquement pour la musique"], explain: "Les assistants vocaux utilisent le traitement du langage naturel (NLP), une branche de l'IA, pour comprendre les requêtes humaines et y répondre ou effectuer des actions en conséquence." },
+    ar: { q: "ما هو المساعد الصوتي المعتمد على الذكاء الاصطناعي (كـ Siri أو Alexa)؟", options: ["برنامج بسيط لقراءة الملفات الصوتية","نظام ذكاء اصطناعي قادر على فهم اللغة الطبيعية وتنفيذ المهام عند الطلب","جهاز لتسجيل الأصوات البشرية","برنامج مخصص للموسيقى فقط"], explain: "تستخدم المساعدات الصوتية معالجة اللغة الطبيعية (NLP)، إحدى فروع الذكاء الاصطناعي، لفهم طلبات الإنسان والاستجابة لها أو تنفيذ الإجراءات المطلوبة." },
+    correct: 1, category: "avantages"
+  },
+  {
+    fr: { q: "Quel est le danger des « deepfakes » liés à l'intelligence artificielle ?", options: ["Ils améliorent la qualité des vidéos en ligne","Ils permettent de créer des vidéos ou images fausses très réalistes pouvant tromper et nuire","Ils aident à identifier les fausses nouvelles","Ils sont uniquement utilisés dans le cinéma de manière positive"], explain: "Les deepfakes sont des vidéos ou images fabriquées grâce à l'IA qui peuvent représenter une personne disant ou faisant des choses qu'elle n'a jamais faites. Ils peuvent être utilisés pour la désinformation ou l'atteinte à la réputation." },
+    ar: { q: "ما خطر التزوير العميق (Deepfakes) المرتبط بالذكاء الاصطناعي؟", options: ["يُحسّن جودة الفيديوهات على الإنترنت","يُتيح إنشاء فيديوهات أو صور مزيفة واقعية جداً يمكنها الخداع والإضرار","يساعد في الكشف عن الأخبار الزائفة","يُستخدم حصراً في السينما بطريقة إيجابية"], explain: "الـ Deepfakes فيديوهات أو صور مصنوعة بالذكاء الاصطناعي تُظهر شخصاً يقول أو يفعل أشياء لم يقلها أو يفعلها قط، ويمكن توظيفها للتضليل والمساس بالسمعة." },
+    correct: 1, category: "inconvenients"
+  },
+  {
+    fr: { q: "Comment l'IA contribue-t-elle à l'accessibilité pour les personnes handicapées ?", options: ["Elle complique davantage l'accès aux technologies","Elle n'a aucun impact sur l'accessibilité","Elle développe des outils comme la reconnaissance vocale et la description automatique d'images pour aider les personnes handicapées","Elle remplace les aides humaines dans tous les cas"], explain: "L'IA améliore l'accessibilité grâce à des technologies comme la synthèse vocale pour les malvoyants, la reconnaissance de la langue des signes et les sous-titres automatiques pour les malentendants." },
+    ar: { q: "كيف يُسهم الذكاء الاصطناعي في تعزيز إمكانية الوصول لذوي الاحتياجات الخاصة؟", options: ["يُعقّد الوصول إلى التقنيات أكثر","لا تأثير له على إمكانية الوصول","يطوّر أدوات كالتعرف الصوتي والوصف التلقائي للصور لمساعدة ذوي الاحتياجات الخاصة","يحل محل المساعدة البشرية في جميع الحالات"], explain: "يُحسّن الذكاء الاصطناعي إمكانية الوصول من خلال تقنيات كالتعرف الصوتي لذوي الإعاقة البصرية، والتعرف على لغة الإشارة، والترجمة التلقائية لضعاف السمع." },
+    correct: 2, category: "avantages"
+  }
+];
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let currentLang = 'fr';
+let submitted = false;
+const savedAnswers = {};
+
+const catBarColors = { internet: '#00838F', avantages: '#16A34A', inconvenients: '#D97706' };
+
+/* ═══════════════════════════════════════
+   LANG SWITCH
+═══════════════════════════════════════ */
+function setLang(lang) {
+  if (lang === currentLang) return;
+
+  // Save current answers
+  questions.forEach((_, qi) => {
+    const sel = document.querySelector(`input[name="q${qi}"]:checked`);
+    if (sel) savedAnswers[qi] = sel.value;
+  });
+
+  currentLang = lang;
+  const t = T[lang];
+  const htmlEl = document.getElementById('html-root');
+  htmlEl.setAttribute('lang', t.lang);
+  htmlEl.setAttribute('dir', t.dir);
+  document.body.classList.toggle('ar', lang === 'ar');
+
+  // Toggle buttons
+  document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+  document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+
+  // Update static text
+  document.getElementById('header-title').innerHTML = t.headerTitle;
+  document.getElementById('header-sub').textContent = t.headerSub;
+  document.getElementById('meta-q').textContent = t.metaQ;
+  document.getElementById('meta-t').textContent = t.metaT;
+  document.getElementById('meta-a').textContent = t.metaA;
+  document.getElementById('card-student-title').textContent = t.studentTitle;
+  document.getElementById('lbl-name').innerHTML = t.lblName;
+  document.getElementById('lbl-class').innerHTML = t.lblClass;
+  document.getElementById('lbl-date').textContent = t.lblDate;
+  document.getElementById('lbl-school').textContent = '🏫 ' + t.lblSchool;
+  document.getElementById('lbl-teacher').textContent = '👩‍🏫 ' + t.lblTeacher;
+  document.getElementById('f-name').placeholder = t.phName;
+  document.getElementById('f-class').placeholder = t.phClass;
+  document.getElementById('f-school').placeholder = t.phSchool;
+  document.getElementById('f-school').value = t.schoolVal;
+  document.getElementById('f-teacher').value = t.teacherVal;
+  document.getElementById('submit-btn').textContent = t.submitBtn;
+  document.getElementById('error-text').textContent = t.errorTxt;
+  document.getElementById('retry-btn').textContent = t.retryBtn;
+  document.getElementById('print-btn').textContent = t.printBtn;
+
+  if (submitted) {
+    // If already submitted, rebuild with corrections shown
+    rebuildSubmitted();
+  } else {
+    buildForm();
+  }
+}
+
+/* ═══════════════════════════════════════
+   BUILD FORM
+═══════════════════════════════════════ */
+function buildForm() {
+  const t = T[currentLang];
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  let lastCat = null;
+
+  questions.forEach((q, qi) => {
+    const qData = q[currentLang];
+    const cat = q.category;
+    const meta = t.catMeta[cat];
+
+    if (cat !== lastCat) {
+      const sep = document.createElement('div');
+      sep.className = 'section-sep';
+      sep.innerHTML = `
+        <div class="section-label">
+          <div class="sec-line"></div>
+          <span class="sec-badge" style="background:${cat==='internet'?'#E0F7FA':cat==='avantages'?'#DCFCE7':'#FEF3C7'};
+            color:${cat==='internet'?'#006064':cat==='avantages'?'#166534':'#92400E'};
+            border:1px solid ${cat==='internet'?'#B2EBF2':cat==='avantages'?'#BBF7D0':'#FDE68A'}">
+            ${meta.badgeText}
+          </span>
+          <div class="sec-line"></div>
+        </div>`;
+      container.appendChild(sep);
+      lastCat = cat;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'questions-wrap';
+
+    const card = document.createElement('div');
+    card.className = `q-card cat-${cat}`;
+    card.id = `qcard-${qi}`;
+
+    let optionsHTML = '';
+    qData.options.forEach((opt, oi) => {
+      const checked = savedAnswers[qi] == oi ? 'checked' : '';
+      optionsHTML += `
+        <label class="opt-label" id="opt-${qi}-${oi}">
+          <span class="opt-circle">${t.letters[oi]}</span>
+          <input type="radio" name="q${qi}" value="${oi}" ${checked}>
+          <span class="opt-text">${opt}</span>
+        </label>`;
+    });
+
+    card.innerHTML = `
+      <div class="q-top">
+        <span class="q-num">${qi + 1}</span>
+        <span class="q-cat-badge">${meta.badgeText}</span>
+      </div>
+      <div class="q-text">${qData.q}</div>
+      <div class="options-list">${optionsHTML}</div>
+      <div class="q-feedback" id="fb-${qi}"></div>`;
+
+    wrap.appendChild(card);
+    container.appendChild(wrap);
+  });
+
+  document.getElementById('f-date').valueAsDate = new Date();
+}
+
+/* ═══════════════════════════════════════
+   REBUILD AFTER LANG SWITCH (when submitted)
+═══════════════════════════════════════ */
+function rebuildSubmitted() {
+  const t = T[currentLang];
+  buildForm();
+
+  let score = 0;
+  const catScores = { internet:{t:0,c:0}, avantages:{t:0,c:0}, inconvenients:{t:0,c:0} };
+
+  questions.forEach((q, qi) => {
+    const chosen = parseInt(savedAnswers[qi]);
+    const isCorrect = chosen === q.correct;
+    if (isCorrect) score++;
+    const cat = q.category;
+    catScores[cat].t++;
+    if (isCorrect) catScores[cat].c++;
+
+    document.querySelectorAll(`input[name="q${qi}"]`).forEach(r => r.disabled = true);
+
+    q[currentLang].options.forEach((_, oi) => {
+      const lbl = document.getElementById(`opt-${qi}-${oi}`);
+      if (oi === q.correct) lbl.classList.add('state-correct');
+      else if (oi === chosen && !isCorrect) lbl.classList.add('state-wrong');
+    });
+
+    const fb = document.getElementById(`fb-${qi}`);
+    fb.className = `q-feedback show ${isCorrect ? 'fb-correct' : 'fb-wrong'}`;
+    fb.innerHTML = (isCorrect ? t.correct : t.wrong) + q[currentLang].explain;
+  });
+
+  showResults(score, catScores);
+  document.getElementById('results-banner').classList.add('show');
+}
+
+/* ═══════════════════════════════════════
+   SUBMIT
+═══════════════════════════════════════ */
+function submitForm() {
+  if (submitted) return;
+  const t = T[currentLang];
+
+  let allAnswered = true;
+  const unanswered = [];
+  questions.forEach((_, qi) => {
+    const sel = document.querySelector(`input[name="q${qi}"]:checked`);
+    if (!sel) { allAnswered = false; unanswered.push(qi); }
+    else savedAnswers[qi] = sel.value;
+  });
+
+  if (!allAnswered) {
+    document.getElementById('error-msg').classList.add('show');
+    unanswered.forEach(qi => {
+      const card = document.getElementById(`qcard-${qi}`);
+      card.classList.add('unanswered');
+      setTimeout(() => card.classList.remove('unanswered'), 600);
+    });
+    document.getElementById(`qcard-${unanswered[0]}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  document.getElementById('error-msg').classList.remove('show');
+  submitted = true;
+  document.getElementById('submit-btn').disabled = true;
+
+  let score = 0;
+  const catScores = { internet:{t:0,c:0}, avantages:{t:0,c:0}, inconvenients:{t:0,c:0} };
+
+  questions.forEach((q, qi) => {
+    const chosen = parseInt(savedAnswers[qi]);
+    const isCorrect = chosen === q.correct;
+    if (isCorrect) score++;
+    const cat = q.category;
+    catScores[cat].t++;
+    if (isCorrect) catScores[cat].c++;
+
+    document.querySelectorAll(`input[name="q${qi}"]`).forEach(r => r.disabled = true);
+
+    q[currentLang].options.forEach((_, oi) => {
+      const lbl = document.getElementById(`opt-${qi}-${oi}`);
+      if (oi === q.correct) lbl.classList.add('state-correct');
+      else if (oi === chosen && !isCorrect) lbl.classList.add('state-wrong');
+    });
+
+    const fb = document.getElementById(`fb-${qi}`);
+    fb.className = `q-feedback show ${isCorrect ? 'fb-correct' : 'fb-wrong'}`;
+    fb.innerHTML = (isCorrect ? t.correct : t.wrong) + q[currentLang].explain;
+  });
+
+  showResults(score, catScores);
+  document.getElementById('results-banner').classList.add('show');
+  setTimeout(() => {
+    document.getElementById('results-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 200);
+}
+
+/* ═══════════════════════════════════════
+   SHOW RESULTS
+═══════════════════════════════════════ */
+function showResults(score, catScores) {
+  const t = T[currentLang];
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-total').textContent = t.resTotal(total);
+  document.getElementById('res-pct').textContent = `${pct}%`;
+
+  const gradeObj = t.grades.find(g => pct >= g.min);
+  document.getElementById('res-grade').textContent = gradeObj.grade;
+  document.getElementById('res-comment').textContent = gradeObj.comment;
+
+  const grid = document.getElementById('cats-grid');
+  grid.innerHTML = '';
+  Object.entries(catScores).forEach(([key, val]) => {
+    const meta = t.catMeta[key];
+    const pctCat = val.t > 0 ? Math.round((val.c / val.t) * 100) : 0;
+    grid.innerHTML += `
+      <div class="cat-result-card cr-${key}">
+        <div class="cr-icon">${meta.icon}</div>
+        <div class="cr-score">${val.c}/${val.t}</div>
+        <div class="cr-label">${meta.label}</div>
+        <div class="cr-bar"><div class="cr-bar-fill" style="width:0%;background:${catBarColors[key]}" data-pct="${pctCat}"></div></div>
+      </div>`;
+  });
+
+  setTimeout(() => {
+    document.querySelectorAll('.cr-bar-fill').forEach(el => {
+      el.style.width = el.dataset.pct + '%';
+    });
+  }, 100);
+}
+
+/* ═══════════════════════════════════════
+   RESET
+═══════════════════════════════════════ */
+function resetForm() {
+  submitted = false;
+  Object.keys(savedAnswers).forEach(k => delete savedAnswers[k]);
+  document.getElementById('submit-btn').disabled = false;
+  document.getElementById('results-banner').classList.remove('show');
+  buildForm();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Init
+buildForm();
+</script>
+</body>
+</html>
